@@ -3,7 +3,7 @@ local themeName = "AccurateWorldMap"
 
 _G[ themeName ] = {
    name = themeName,
-   displayName = "Accurate World Map",
+   displayName = GetString(ACCURATEWORLDMAP_DISPLAY_NAME),
    author = "|C7851A9Xiokro|r, |C42ffbdVylaera|r & |C8587FFThal-J|r(EU)",
    version = 2611230000,
    slashCommand = "/accurateworldmap",
@@ -296,91 +296,91 @@ maps[ 660 ] = {
 }
 
 -- Daggerfall Covenant --
-mapDescriptions[ 201 ]  = "The island of Stros M'Kai was one of the first regions settled by the Redguards when they sailed east from their lost homeland of Yokuda."
-mapDescriptions[ 227 ]  = "Originally called Betony, this isle was conquered by the Seamount Orcs, who then renamed it to Betnikh."
-mapDescriptions[ 1 ]    = "Glenumbra is the westernmost peninsula of High Rock and contains the city-states of Daggerfall and Camlorn."
-mapDescriptions[ 12 ]   = "Stormhaven is the geographic center of High Rock, and also the home of the great trading city of Wayrest, capital of the Daggerfall Covenant."
-mapDescriptions[ 10 ]   = "This northwestern region of High Rock contains some of the province's most dramatic terrain, including towering, flinty crags, windswept moors, and narrow canyons."
-mapDescriptions[ 30 ]   = "The Alik'r may be rich in mineral resources, but its fierce creatures and harsh terrain are too daunting for most."
-mapDescriptions[ 20 ]   = "This region takes its name from its most famous feature, the Bangkorai Pass, which has served as High Rock's defense against the wild raiders of Hammerfell for generations."
+mapDescriptions[ 201 ]  = GetString(ACCURATEWORLDMAP_DESC_201)
+mapDescriptions[ 227 ]  = GetString(ACCURATEWORLDMAP_DESC_227)
+mapDescriptions[ 1 ]    = GetString(ACCURATEWORLDMAP_DESC_1)
+mapDescriptions[ 12 ]   = GetString(ACCURATEWORLDMAP_DESC_12)
+mapDescriptions[ 10 ]   = GetString(ACCURATEWORLDMAP_DESC_10)
+mapDescriptions[ 30 ]   = GetString(ACCURATEWORLDMAP_DESC_30)
+mapDescriptions[ 20 ]   = GetString(ACCURATEWORLDMAP_DESC_20)
 
 -- Ebonheart Pact --
-mapDescriptions[ 74]    = "Bleakrock Isle may seem like a quaint fishing island but its strategic importance cannot be understated - sitting in the mouth of the Yorgrim River, \nit acts as a chokepoint for all vessels entering or leaving the port of Windhelm, and is a gateway east to Morrowind."
-mapDescriptions[ 75 ]   = "This region is known as Bal Foyen, a wild expanse of marshland and volcanic landscapes, now being used to farm saltrice by the Dark Elves' former Argonian slaves."
-mapDescriptions[ 7 ]    = "This ashy region of Morrowind known as Stonefalls was where the recent invading army from Akavir met its bloody end."
-mapDescriptions[ 13 ]   = "The fertile valleys of Deshaan are home to lush fungal forests, deep kwama mines, and broad pastures where netches and guar graze."
-mapDescriptions[ 26 ]   = "Shadowfen has had more contact with Tamrielic civilisation than most of Black Marsh, primarily due to the activities of the Dunmeri slavers who once operated here."
-mapDescriptions[ 61 ]   = "Eastmarch is the first of Old Holds - the earliest regions of Skyrim settled by the Nords when they arrived from Atmora."
-mapDescriptions[ 125 ]  = "The southeastern hold of Skyrim, The Rift is a temperate region northwest of the intersection between the Jerall Mountains and the Velothi Mountains - which house the gateway to Morrowind."
+mapDescriptions[ 74]    = GetString(ACCURATEWORLDMAP_DESC_74)
+mapDescriptions[ 75 ]   = GetString(ACCURATEWORLDMAP_DESC_75)
+mapDescriptions[ 7 ]    = GetString(ACCURATEWORLDMAP_DESC_7)
+mapDescriptions[ 13 ]   = GetString(ACCURATEWORLDMAP_DESC_13)
+mapDescriptions[ 26 ]   = GetString(ACCURATEWORLDMAP_DESC_26)
+mapDescriptions[ 61 ]   = GetString(ACCURATEWORLDMAP_DESC_61)
+mapDescriptions[ 125 ]  = GetString(ACCURATEWORLDMAP_DESC_125)
 
 -- Aldmeri Dominion --
-mapDescriptions[ 258 ]  = "This island off the southern coast of Elsweyr is named after the Khajiiti goddess of weather and the sky, who is usually represented as a great hawk."
-mapDescriptions[ 143 ]  = "The second largest island of the Summerset Isles, Auridon has always served the High Elves as a buffer between their serene archipelago and the turmoil of Tamriel."
-mapDescriptions[ 9 ]    = "This region is the southern heart of the Wood Elves' great forest, and home to more of the gigantic graht-oaks than any other part of Valenwood."
-mapDescriptions[ 300 ]  = "Home to many tribal Bosmer, flowing rivers and fertile plains occupy this portion of Valenwood."
-mapDescriptions[ 22 ]   = "This region is dotted with numerous smaller Bosmeri settlements, and bounded on the north by the the mouth of the Strid River, which empties into the Abecean Sea."
-mapDescriptions[ 256 ]  = "Once known simply as Northern Valenwood, this region that borders Cyrodiil and Anequina has seen much bloody warfare."
+mapDescriptions[ 258 ]  = GetString(ACCURATEWORLDMAP_DESC_258)
+mapDescriptions[ 143 ]  = GetString(ACCURATEWORLDMAP_DESC_143)
+mapDescriptions[ 9 ]    = GetString(ACCURATEWORLDMAP_DESC_9)
+mapDescriptions[ 300 ]  = GetString(ACCURATEWORLDMAP_DESC_300)
+mapDescriptions[ 22 ]   = GetString(ACCURATEWORLDMAP_DESC_22)
+mapDescriptions[ 256 ]  = GetString(ACCURATEWORLDMAP_DESC_256)
 
 -- Islands --
-mapDescriptions[ 2143 ] = "This island, also known as Emeric's Retreat, is used as a getaway by High King Emeric for when he wants to escape the pressures of running the Daggerfall Covenant."
-mapDescriptions[ 1864 ] = "The frozen island of Grayhome is home to an ornate castle, formerly occupied by the Gray Host."
-mapDescriptions[ 415 ]  = "In the past, the lonesome island of Stirk has been claimed by Valenwood, the Gold Coast, Hammerfell, and even the Ayleids."
-mapDescriptions[ 108 ]  = "Originally an island belonging to the Summerset Isles, Eyevea now serves as the home of the Mages Guild."
+mapDescriptions[ 2143 ] = GetString(ACCURATEWORLDMAP_DESC_2143)
+mapDescriptions[ 1864 ] = GetString(ACCURATEWORLDMAP_DESC_1864)
+mapDescriptions[ 415 ]  = GetString(ACCURATEWORLDMAP_DESC_415)
+mapDescriptions[ 108 ]  = GetString(ACCURATEWORLDMAP_DESC_108)
 
 -- Misc --
-mapDescriptions[ 439 ]  = "The Aurbis is all the cosmos as created by Anu and Padomay. It is known as the Wheel, with Mundus as the hub and the Eight Divines as the spokes."
-mapDescriptions[ 27 ]   = "In the ancient tongues, the land called 'Tamriel' means 'Dawn's Beauty'."
-mapDescriptions[ 255 ]  = "The dreadful Oblivion plane of Coldharbour is Molag Bal's realm of death, despair, and infinite cruelty."
-mapDescriptions[ 16 ]   = "With the Empire's collapse, armies of the Dominion, Covenant, and Pact have all invaded the Heartlands of Cyrodiil, vying for the Imperial throne."
-mapDescriptions[ 2847 ] = "The war for the Ruby Throne has spilled out into this secluded vale separating Cyrodiil and Skyrim."
+mapDescriptions[ 439 ]  = GetString(ACCURATEWORLDMAP_DESC_439)
+mapDescriptions[ 27 ]   = GetString(ACCURATEWORLDMAP_DESC_27)
+mapDescriptions[ 255 ]  = GetString(ACCURATEWORLDMAP_DESC_255)
+mapDescriptions[ 16 ]   = GetString(ACCURATEWORLDMAP_DESC_16)
+mapDescriptions[ 2847 ] = GetString(ACCURATEWORLDMAP_DESC_2847)
 
-mapDescriptions[ 103 ]  = "Situated in the Druadach Mountains between The Reach and Bangkorai, the Earth Forge is home to a secret Dwemer ruin. Now though, it is maintained by the Fighters Guild."
-mapDescriptions[ 1552 ] = "Norg-Tzel, which means 'forbidden place' in the Argonian tongue, has much the same climate and terrain as the region of Black Marsh known as Murkmire."
-mapDescriptions[ 1997 ] = "This island is most renowned as the site of the Direnni Tower, formerly the Adamantine Tower, the oldest known structure in Tamriel."
-renames[ 1737 ] = "Icereach"
-mapDescriptions[ 1737 ] = "These frigid isles serves as the seat of power for the cruel Icereach Coven."
-mapDescriptions[ 1325 ] = "The home of a powerful scrying device which also causes inclement weather."
-mapDescriptions[ 2164 ] = "An untouched islet on the far fringes of the Systres Archipelago inhabited by birds and beasts."
+mapDescriptions[ 103 ]  = GetString(ACCURATEWORLDMAP_DESC_103)
+mapDescriptions[ 1552 ] = GetString(ACCURATEWORLDMAP_DESC_1552)
+mapDescriptions[ 1997 ] = GetString(ACCURATEWORLDMAP_DESC_1997)
+renames[ 1737 ] = GetString(ACCURATEWORLDMAP_RENAME_1737)
+mapDescriptions[ 1737 ] = GetString(ACCURATEWORLDMAP_DESC_1737)
+mapDescriptions[ 1325 ] = GetString(ACCURATEWORLDMAP_DESC_1325)
+mapDescriptions[ 2164 ] = GetString(ACCURATEWORLDMAP_DESC_2164)
 
 
 -- Chapters
-mapDescriptions[ 1060 ] = "This sprawling volcanic island dominates northern Morrowind, with the ever-smoldering peak of Red Mountain at its centre."
-renames[ 1349 ] = "Summerset Isles"
-mapDescriptions[ 1349 ] = "The land called Summerset is the birthplace of civilisation and magic as we know it in Tamriel."
-mapDescriptions[ 1429 ] = "Home to the Psijic Order, this island was formerly part of the Summerset Isles, but disappeared from Nirn several centuries ago under mysterious circumstances."
-renames[ 1555 ] = "Anequina"
-mapDescriptions[ 1555 ] = "The region of Anequina derives its name from the dusty Ne-Quin-Al desert, which lies in its heart."
-mapDescriptions[ 1684 ] = "This unassuming island off the southern coast of Elsweyr is known to house the ancient ruins of Fort Vashr - a former Dragonguard stronghold."
-mapDescriptions[ 1719 ] = "This cold and unforgiving land consists of the holds of Haafingar, Karthald, and Hjaalmarch."
-mapDescriptions[ 1782 ] = "A legendary and long-forgotten realm that extends beneath Skyrim - and perhaps beyond."
-mapDescriptions[ 1887 ] = "Straddling the great Niben River and extending east into the bogs of the Argonian homeland, the region serves as the maritime gate to Cyrodiil."
-mapDescriptions[ 2114 ] = "High Isle is the largest island in the Systres Archipelago, and serves as the center of politics and commerce for the region."
-renames[ 2274 ] = "Central Highlands"
-mapDescriptions[ 2274 ] = "This region is the traditional homeland of Morrowind's Great House Indoril. Many Dunmer pilgrims travel this land, to pay respect at the City of the Dead, Necrom."
-mapDescriptions[ 2275 ] = "Hermaeus Mora's infinite realm is haunted by the ghosts of mortals forever searching for knowledge."
-mapDescriptions[ 2427 ] = "West Weald encompasses three sub-regions: the Gold Road, the Colovian Highlands, and the emergent jungle Dawnwood."
-mapDescriptions[ 2603 ] = "This isolated island was mostly unknown by mainlanders prior to the recent trouble with the revived Worm Cult. Now the Stirk Fellowship has opened the island to trade, diplomacy, and use as a staging ground."
+mapDescriptions[ 1060 ] = GetString(ACCURATEWORLDMAP_DESC_1060)
+renames[ 1349 ] = GetString(ACCURATEWORLDMAP_RENAME_1349)
+mapDescriptions[ 1349 ] = GetString(ACCURATEWORLDMAP_DESC_1349)
+mapDescriptions[ 1429 ] = GetString(ACCURATEWORLDMAP_DESC_1429)
+renames[ 1555 ] = GetString(ACCURATEWORLDMAP_RENAME_1555)
+mapDescriptions[ 1555 ] = GetString(ACCURATEWORLDMAP_DESC_1555)
+mapDescriptions[ 1684 ] = GetString(ACCURATEWORLDMAP_DESC_1684)
+mapDescriptions[ 1719 ] = GetString(ACCURATEWORLDMAP_DESC_1719)
+mapDescriptions[ 1782 ] = GetString(ACCURATEWORLDMAP_DESC_1782)
+mapDescriptions[ 1887 ] = GetString(ACCURATEWORLDMAP_DESC_1887)
+mapDescriptions[ 2114 ] = GetString(ACCURATEWORLDMAP_DESC_2114)
+renames[ 2274 ] = GetString(ACCURATEWORLDMAP_RENAME_2274)
+mapDescriptions[ 2274 ] = GetString(ACCURATEWORLDMAP_DESC_2274)
+mapDescriptions[ 2275 ] = GetString(ACCURATEWORLDMAP_DESC_2275)
+mapDescriptions[ 2427 ] = GetString(ACCURATEWORLDMAP_DESC_2427)
+mapDescriptions[ 2603 ] = GetString(ACCURATEWORLDMAP_DESC_2603)
 
 -- DLC --
-mapDescriptions[ 1126 ] = "Though occasionally crossed by caravans and Covenant troops going to and from Cyrodiil, this wild region of eastern Hammerfell is otherwise a no-man's-land."
-mapDescriptions[ 667 ]  = "The Wrothgar Mountains have been home to northern Tamriel's Orcs since the beginning of recorded history."
-mapDescriptions[ 994 ]  = "Prince Hew claimed this Hammerfell peninsula for his own, but when all of his ambitious endeavors ended in failure, the region acquired the nickname Hew's Bane."
-mapDescriptions[ 1006 ] = "The Gold Coast has always served as Cyrodiil's gateway to the Abecean Sea, but with the Alliance War, the region has gone its own way."
-mapDescriptions[ 1313 ] = "Clockwork City is the mysterious mechanical realm of Sotha Sil, one of the living gods of the Tribunal - its purpose is unknown."
-mapDescriptions[ 1484 ] = "Legend holds that the region informally known as Murkmire once extended much further south before it sank beneath the waves."
-renames[ 1654 ] = "Pellitine"
-mapDescriptions[ 1654 ] = "The Quin'rawl peninsula, the southern-most tip of Elsweyr, has a complex history that stretches back into antiquity."
-mapDescriptions[ 1814 ] = "The rocky highlands of the Reach contains savage predators, perilous Dwarven ruins, and hostile Reachmen clans."
-mapDescriptions[ 2021 ] = "The princeless realm of Fargrave is known as 'The Celestial Palanquin' - a place where mortal and Daedra alike are free to do whatever they please."
-mapDescriptions[ 2119 ] = "The Deadlands is Mehrunes Dagon's realm of unending destruction, fire and storm and disaster personified."
-mapDescriptions[ 2212 ] = "Galen, currently controlled by House Monard, has been the home of the druids for thousands of years after their voluntary exile from High Rock."
+mapDescriptions[ 1126 ] = GetString(ACCURATEWORLDMAP_DESC_1126)
+mapDescriptions[ 667 ]  = GetString(ACCURATEWORLDMAP_DESC_667)
+mapDescriptions[ 994 ]  = GetString(ACCURATEWORLDMAP_DESC_994)
+mapDescriptions[ 1006 ] = GetString(ACCURATEWORLDMAP_DESC_1006)
+mapDescriptions[ 1313 ] = GetString(ACCURATEWORLDMAP_DESC_1313)
+mapDescriptions[ 1484 ] = GetString(ACCURATEWORLDMAP_DESC_1484)
+renames[ 1654 ] = GetString(ACCURATEWORLDMAP_RENAME_1654)
+mapDescriptions[ 1654 ] = GetString(ACCURATEWORLDMAP_DESC_1654)
+mapDescriptions[ 1814 ] = GetString(ACCURATEWORLDMAP_DESC_1814)
+mapDescriptions[ 2021 ] = GetString(ACCURATEWORLDMAP_DESC_2021)
+mapDescriptions[ 2119 ] = GetString(ACCURATEWORLDMAP_DESC_2119)
+mapDescriptions[ 2212 ] = GetString(ACCURATEWORLDMAP_DESC_2212)
 
 
 local tamriel = maps[27]
 local tamrielPois = tamriel.pois
 
-tamrielPois[215] = { xN = 0.1525, yN = 0.5607, disabled = false, name = "Eyevea Wayshrine", majorSettlement = true } -- Eyevea Wayshrine
-tamrielPois[221] = { xN = 0.36, yN = 0.27, disabled = false, name = "The Earth Forge Wayshrine", majorSettlement = true } -- The Earth Forge Wayshrine
+tamrielPois[215] = { xN = 0.1525, yN = 0.5607, disabled = false, name = GetString(ACCURATEWORLDMAP_POI_215), majorSettlement = true } -- Eyevea Wayshrine
+tamrielPois[221] = { xN = 0.36, yN = 0.27, disabled = false, name = GetString(ACCURATEWORLDMAP_POI_221), majorSettlement = true } -- The Earth Forge Wayshrine
 tamrielPois[602] = { xN = 0.3202, yN = 0.5468, disabled = false, majorSettlement = true } -- Stirk Wayshrine
 
 tamrielPois[210] = { disabled = true } -- harborage DC
@@ -584,12 +584,12 @@ local cyrodiilPois = cyrodiil.pois
 --------------
 -- Cyrodiil --
 --------------
-cyrodiilPois[201] = { name = "Western Elsweyr Gate Wayshrine",      majorSettlement = true, } -- Western Elsweyr Wayshrine
-cyrodiilPois[200] = { name = "Eastern Elsweyr Gate Wayshrine",      majorSettlement = true, } -- Eastern Elsweyr Wayshrine
-cyrodiilPois[202] = { name = "Northern Morrowind Gate Wayshrine",   majorSettlement = true, } -- Northern Morrowind Wayshrine
-cyrodiilPois[203] = { name = "Southern Morrowind Gate Wayshrine",   majorSettlement = true, } -- Southern Morrowind Wayshrine
-cyrodiilPois[170] = { name = "Northern Hammerfell Gate Wayshrine",  majorSettlement = true, } -- Northern Hammerfell Wayshrine
-cyrodiilPois[199] = { name = "Southern Hammerfell Gate Wayshrine",  majorSettlement = true, } -- Southern Hammerfell Wayshrine
+cyrodiilPois[201] = { name = GetString(ACCURATEWORLDMAP_POI_201),  majorSettlement = true, } -- Western Elsweyr Wayshrine
+cyrodiilPois[200] = { name = GetString(ACCURATEWORLDMAP_POI_200),  majorSettlement = true, } -- Eastern Elsweyr Wayshrine
+cyrodiilPois[202] = { name = GetString(ACCURATEWORLDMAP_POI_202),  majorSettlement = true, } -- Northern Morrowind Wayshrine
+cyrodiilPois[203] = { name = GetString(ACCURATEWORLDMAP_POI_203),  majorSettlement = true, } -- Southern Morrowind Wayshrine
+cyrodiilPois[170] = { name = GetString(ACCURATEWORLDMAP_POI_170),  majorSettlement = true, } -- Northern Hammerfell Wayshrine
+cyrodiilPois[199] = { name = GetString(ACCURATEWORLDMAP_POI_199),  majorSettlement = true, } -- Southern Hammerfell Wayshrine
 tamrielPois[200] = cyrodiilPois[200] tamrielPois[201] = cyrodiilPois[201]
 tamrielPois[202] = cyrodiilPois[202] tamrielPois[203] = cyrodiilPois[203]
 tamrielPois[170] = cyrodiilPois[170] tamrielPois[199] = cyrodiilPois[199]

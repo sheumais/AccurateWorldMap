@@ -11,6 +11,9 @@
 ## AddOnVersion: 2320
 ## APIVersion: 101052
 
+lang/default.lua
+lang/$(language).lua
+
 Theme.lua
 
 blobs/aurbis/mapdata.lua

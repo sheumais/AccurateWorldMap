@@ -10,42 +10,42 @@ local idnt = "    "
 local optionsData = {
    {
       type = "header",
-      name = "Options",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_HEADER_OPTIONS),
       width = "full",
    },
    {
       type = "checkbox",
-      name = "Show Aurbis Names",
-      tooltip = "Show Aurbis zones names on the map",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_AURBIS_NAMES),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_AURBIS_NAMES_TOOLTIP),
       getFunc = function ( ) return theme:GetOptions().aurbisZoneNames end,
       setFunc = function (value) theme:GetOptions().aurbisZoneNames = value end
    },
    {
       type = "checkbox",
-      name = "Show Tamriel Names",
-      tooltip = "Show Tamriel zones names on the map",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_TAMRIEL_NAMES),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_TAMRIEL_NAMES_TOOLTIP),
       getFunc = function ( ) return theme:GetOptions().tamrielZoneNames end,
       setFunc = function ( value ) theme:GetOptions().tamrielZoneNames = value end
    },
    {
       type = "checkbox",
-      name = "Show Story Indexes",
-      tooltip = "Show optional story index tag",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_STORY_INDEXES),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_STORY_INDEXES_TOOLTIP),
       disabled = function ( ) return not theme:GetOptions().tamrielZoneNames end,
       getFunc = function ( ) return theme:GetOptions().storyIndexes end,
       setFunc = function (value) theme:GetOptions().storyIndexes = value end
    },
    {
       type = "checkbox",
-      name = "Show Renames",
-      tooltip = "Shows renaming of zone",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_RENAMES),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_RENAMES_TOOLTIP),
       getFunc = function ( ) return theme:GetOptions().renames end,
       setFunc = function (value) theme:GetOptions().renames = value end
    },
    {
       type = "checkbox",
-      name = "Show Descriptions",
-      tooltip = "Show descriptions of zones",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_DESCRIPTIONS),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_DESCRIPTIONS_TOOLTIP),
       getFunc = function ( ) return theme:GetOptions().mapDescriptions end,
       setFunc = function (value) theme:GetOptions().mapDescriptions = value end
    },
@@ -58,8 +58,8 @@ local optionsData = {
    -- },
    {
       type = "checkbox",
-      name = "Disable POI Glow",
-      tooltip = "Disables glow around POI",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_POI_GLOW),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_POI_GLOW_TOOLTIP),
       getFunc = function ( ) return theme:GetOptions().disablePoiGlow end,
       setFunc = function (value) theme:GetOptions().disablePoiGlow = value end
    },
@@ -74,21 +74,21 @@ local optionsData = {
    -- },
    {
       type = "header",
-      name = "Poi Visibility Settings",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_HEADER_POI_VISIBILITY),
       width = "full",
    },
    {
       type = "checkbox",
-      name = idnt.."Show Major Settlements",
-      tooltip = "Shows all major settlements on the map",
+      name = idnt..GetString(ACCURATEWORLDMAP_SETTINGS_MAJOR_SETTLEMENTS),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_MAJOR_SETTLEMENTS_TOOLTIP),
       -- disabled = function ( ) return theme:GetOptions().showAllPois end,
       getFunc = function ( ) return theme:GetOptions().pois.majorSettlements end,
       setFunc = function (value) theme:GetOptions().pois.majorSettlements = value end,
    },
    {
       type = "checkbox",
-      name = idnt.."Show Guildtrader Shrines",
-      tooltip = "Shows wayshrines next to guild traders on the map",
+      name = idnt..GetString(ACCURATEWORLDMAP_SETTINGS_GUILD_SHRINES),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_GUILD_SHRINES_TOOLTIP),
       -- disabled = function ( ) return theme:GetOptions().showAllPois end,
       getFunc = function ( ) return theme:GetOptions().pois.guildShrines end,
       setFunc = function (value) theme:GetOptions().pois.guildShrines = value end,
