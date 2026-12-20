@@ -4,9 +4,7 @@ local theme = LMT:CreateTheme(_G["AccurateWorldMap"])
 
 local panelName, panelData = theme:GetLAMPanelData()
 
---Indents
 local idnt = "    "
---Options
 local optionsData = {
    {
       type = "header",
@@ -49,13 +47,6 @@ local optionsData = {
       getFunc = function ( ) return theme:GetOptions().mapDescriptions end,
       setFunc = function (value) theme:GetOptions().mapDescriptions = value end
    },
-   -- {
-   --    type = "checkbox",
-   --    name = "Show Zone Hover Fades",
-   --    tooltip = "Show a fade when hovering over the map",
-   --    getFunc = function ( ) return theme:GetOptions().hoverFadeEffect end,
-   --    setFunc = function (value) theme:GetOptions().hoverFadeEffect = value end
-   -- },
    {
       type = "checkbox",
       name = GetString(ACCURATEWORLDMAP_SETTINGS_POI_GLOW),
@@ -63,15 +54,14 @@ local optionsData = {
       getFunc = function ( ) return theme:GetOptions().disablePoiGlow end,
       setFunc = function (value) theme:GetOptions().disablePoiGlow = value end
    },
-
-   -- {
-   --    type = "checkbox",
-   --    name = "Show All Pois",
-   --    warning = "Disable to use below options",
-   --    tooltip = "Shows all pins that are on the Tamriel map (default settings)",
-   --    getFunc = function ( ) return theme:GetOptions().showAllPois end,
-   --    setFunc = function (value) theme:GetOptions().showAllPois = value end
-   -- },
+   {
+      type = "checkbox",
+      name = GetString(ACCURATEWORLDMAP_SETTINGS_EXTENSIONS),
+      tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_EXTENSIONS_TOOLTIP),
+      getFunc = function ( ) return theme:IsExtensionsEnabled() end,
+      setFunc = function (value) theme:SetExtensionsEnabled(value) end,
+      warning = GetString(ACCURATEWORLDMAP_SETTINGS_COMPATIBILITY_WARNING_TOOLTIP),
+   },
    {
       type = "header",
       name = GetString(ACCURATEWORLDMAP_SETTINGS_HEADER_POI_VISIBILITY),
@@ -81,7 +71,6 @@ local optionsData = {
       type = "checkbox",
       name = idnt..GetString(ACCURATEWORLDMAP_SETTINGS_MAJOR_SETTLEMENTS),
       tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_MAJOR_SETTLEMENTS_TOOLTIP),
-      -- disabled = function ( ) return theme:GetOptions().showAllPois end,
       getFunc = function ( ) return theme:GetOptions().pois.majorSettlements end,
       setFunc = function (value) theme:GetOptions().pois.majorSettlements = value end,
    },
@@ -89,7 +78,6 @@ local optionsData = {
       type = "checkbox",
       name = idnt..GetString(ACCURATEWORLDMAP_SETTINGS_GUILD_SHRINES),
       tooltip = GetString(ACCURATEWORLDMAP_SETTINGS_GUILD_SHRINES_TOOLTIP),
-      -- disabled = function ( ) return theme:GetOptions().showAllPois end,
       getFunc = function ( ) return theme:GetOptions().pois.guildShrines end,
       setFunc = function (value) theme:GetOptions().pois.guildShrines = value end,
    },

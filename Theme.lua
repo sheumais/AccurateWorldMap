@@ -282,6 +282,12 @@ maps[ 27 ] = {
    pois = { },
    zones = { },
    tilePath = prefix.."/tiles/tamriel/Tamriel_",
+   extension = { -- Eltheric ocean on left side
+      left = {
+         tilesWide = 1,
+         tilePath = prefix.."/tiles/tamriel/Eltheric_",
+      }
+   },
    ["IsZoneNamesEnabled"] = function ( self )
       return self:GetOptions().tamrielZoneNames
    end
