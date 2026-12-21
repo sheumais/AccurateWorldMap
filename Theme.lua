@@ -4,10 +4,10 @@ local themeName = "AccurateWorldMap"
 _G[ themeName ] = {
    name = themeName,
    displayName = GetString(ACCURATEWORLDMAP_DISPLAY_NAME),
-   author = "|C7851A9Xiokro|r, |C42ffbdVylaera|r & |C8587FFThal-J|r(EU)",
-   version = 2611230000,
+   author = "|C2774B3TheMrPancake|r, |C42ffbdVylaera|r, |C8587FFThal-J|r(EU) & |C7851A9Xiokro|r",
+   version = 2606160000, -- affects saved variables
    slashCommand = "/accurateworldmap",
-   website = "https://github.com/sheumais/AccurateWorldMap",
+   website = "https://www.esoui.com/downloads/info3377-AccurateWorldMap.html",
    prefix = "AccurateWorldMap",
    dependencies = { LibMapThemer_Core },
    maps = { },
@@ -19,13 +19,17 @@ _G[ themeName ] = {
       --fontName = "Univers67",
       --fontColor = { 1.0, 1.0, 1.0, 1.0, },
       --fontSize = 18,
-      aurbisZoneNames = true,
-      tamrielZoneNames = true,
+      blobFadeStart = 0.05,
+      blobFadeEnd = 0.15,
+      blobNames = true,
+      oceanBlobNames = true,
+      zoneBlobNames = true,
       renames = true,
       mapDescriptions = true,
-      storyIndexes = false,
       -- hoverFadeEffect = true,
+      storyIndexes = false,
       disablePoiGlow = false,
+      extensionsEnabled = true,
       showAllPois = false,
       pois = {
          majorSettlements = false,
@@ -37,9 +41,6 @@ _G[ themeName ] = {
    end,
    ["IsMapDescriptionsEnabled"] = function ( self )
       return self:GetOptions().mapDescriptions
-   end,
-   ["IsStoryIndexesEnabled"] = function ( self )
-      return self:GetOptions().storyIndexes
    end,
    zoneColors = { 0, 1, 0, 1 }
 }
@@ -53,64 +54,98 @@ local overrides = theme.overrides
 local callbacks = theme.callbacks
 local libzone = LibZone
 
--- -- Fade at top of map when mousehovered --
--- local AWM_MouseOverGrungeTex = CreateControl( "AWM_MouseOverGrungeTex", ZO_WorldMap, CT_TEXTURE )
--- AWM_MouseOverGrungeTex:SetTexture( prefix.."/misc/gamepad_shadow.dds" )
--- AWM_MouseOverGrungeTex:SetAlpha( 0.45 ) -- or 0.65
--- AWM_MouseOverGrungeTex:SetDrawTier( 0 )
--- AWM_MouseOverGrungeTex:SetDrawLayer( 1 )
--- AWM_MouseOverGrungeTex:SetHidden( false )
+local panAndZoomGlobal = themeName .. "_PanAndZoom"
+theme.setup = function( self )
+   _G[ panAndZoomGlobal ] = ZO_WorldMap_GetPanAndZoom()
 
--- callbacks[ "OnWorldMapChanged" ] = function ( self )
---    local mapWidth, mapHeight = ZO_WorldMapContainer:GetDimensions()
---    AWM_MouseOverGrungeTex:ClearAnchors()
---    AWM_MouseOverGrungeTex:SetAnchor( TOPLEFT, ZO_WorldMap, TOPLEFT, 0, 0 )
---    AWM_MouseOverGrungeTex:SetDimensions( mapWidth, mapHeight )
---    AWM_MouseOverGrungeTex:SetHidden( true )
--- end
-
--- overrides[ "GetMapMouseoverInfo" ] = function ( self, output, ... )
---    output = _G[ "LibMapThemer_Overrides" ][ "overrides" ][ "GetMapMouseoverInfo" ]( self, output, ... )
---    local visible = (self:GetOptions().hoverFadeEffect and output[1] and output[1] ~= '') --or AWM_MouseOverGrungeTex:GetText() ~= ''
---    AWM_MouseOverGrungeTex:SetHidden( not visible )
---    return output
--- end
-
-local canRedrawMap = true
-callbacks[ "OnWorldMapChanged" ] = function ( self )
-   if canRedrawMap then
-      local mapWidth, mapHeight = ZO_WorldMapContainer:GetDimensions()
-      local mapDescPaddingAmount = mapWidth * 0.11
-      ZO_WorldMapMouseOverDescription:SetFont("ZoFontGameLargeBold")
-      ZO_WorldMapMouseOverDescription:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
-      ZO_WorldMapMouseOverDescription:ClearAnchors()
-      ZO_WorldMapMouseOverDescription:SetAnchor(TOPLEFT, ZO_WorldMapMouseoverName, BOTTOMLEFT, mapDescPaddingAmount, 2)
-      ZO_WorldMapMouseOverDescription:SetAnchor(TOPRIGHT, ZO_WorldMapMouseoverName, BOTTOMRIGHT, -(mapDescPaddingAmount), 4)
-
-      -- AWM_MouseOverGrungeTex:ClearAnchors()
-      -- AWM_MouseOverGrungeTex:SetAnchor(TOPLEFT, ZO_WorldMap, TOPLEFT, 0, 0)
-      -- AWM_MouseOverGrungeTex:SetDimensions(mapWidth, mapHeight)
-
-      -- -- set up label description background
-      -- if (IsInGamepadPreferredMode()) then
-      --    AWM_MouseOverGrungeTex:SetTexture("AccurateWorldMap/misc/gamepad_shadow.dds")
-      --    AWM_MouseOverGrungeTex:SetAlpha(0.65)
-      -- else
-      --    AWM_MouseOverGrungeTex:SetTexture("AccurateWorldMap/misc/pc_shadow.dds")
-      --    AWM_MouseOverGrungeTex:SetAlpha(0.45)
-      -- end
-
-      -- AWM_MouseOverGrungeTex:SetDrawTier(DT_PARENT)
-      -- AWM_MouseOverGrungeTex:SetDrawLayer(DL_OVERLAY)
-      -- AWM_MouseOverGrungeTex:SetDrawLayer(DL_CONTROLS)
-      -- AWM_MouseOverGrungeTex:SetHidden(true)
-
-      -- hide edge overlay if not in gamepad
-      ZO_WorldMapContainerRaggedEdge:SetHidden(not IsInGamepadPreferredMode())
-      canRedrawMap = false
-   end
+   local mapWidth, mapHeight = ZO_WorldMapContainer:GetDimensions()
+   local mapDescPaddingAmount = mapWidth * 0.11
+   ZO_WorldMapMouseOverDescription:SetFont("ZoFontGameLargeBold")
+   ZO_WorldMapMouseOverDescription:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
+   ZO_WorldMapMouseOverDescription:ClearAnchors()
+   ZO_WorldMapMouseOverDescription:SetAnchor(TOPLEFT, ZO_WorldMapMouseoverName, BOTTOMLEFT, mapDescPaddingAmount, 2)
+   ZO_WorldMapMouseOverDescription:SetAnchor(TOPRIGHT, ZO_WorldMapMouseoverName, BOTTOMRIGHT, -(mapDescPaddingAmount), 4)
+   ZO_WorldMapContainerRaggedEdge:SetHidden(not IsInGamepadPreferredMode())
 end
 
+local function GetTamrielPinPosition( self, x, y )
+   local map = self:GetCurrentMap()
+   if map and map:IsMapTamriel() then
+      return self:GetFixedGlobalCoordinates( 16, x, y )
+   end
+   return x, y
+end
+
+overrides[ "ZO_WorldMapPins_Manager.CreatePin" ] = function( self, output, pinManager, pinType, pinTag, xLoc, yLoc )
+   local pin = output[1]
+   if pin and ZO_MapPin.KILL_LOCATION_PIN_TYPES[ pinType ] then
+      local x, y = GetTamrielPinPosition( self, xLoc, yLoc )
+      pin:SetOriginalPosition( x, y )
+      pin:SetLocation( x, y )
+   end
+   return output
+end
+
+local rawMinZoom, rawMaxZoom
+overrides[ panAndZoomGlobal .. ".GetZoomMinMax" ] = function( self, output, panAndZoom )
+   local minZoom, maxZoom = output[1], output[2]
+   rawMinZoom, rawMaxZoom = minZoom, maxZoom
+
+   local map = self:GetCurrentMap()
+   if map and map:IsMapTamriel() then
+      local startZoom = minZoom + self:GetOptions().blobFadeStart * ( maxZoom - minZoom )
+      output[1] = ( startZoom - 0.15 * maxZoom ) / 0.85
+   end
+   return output
+end
+
+local BLOB_NAME_COLOR = { 0.247, 0.204, 0.157, 1 }
+overrides[ "ZO_WorldMapManager.UpdateBlobs" ] = function( self, output, manager )
+   for _, label in manager.blobNameLabelControlPool:ActiveObjectIterator() do
+      if not label.awmStyled then
+         label.awmStyled = true
+         label:SetColor( unpack( BLOB_NAME_COLOR ) )
+         label.shadowLabel:SetHidden( true )
+      end
+   end
+
+   local map = self:GetCurrentMap()
+   if map and map:IsMapTamriel() and manager.blobNamesVisible then
+      local panAndZoom = ZO_WorldMap_GetPanAndZoom()
+      panAndZoom:GetZoomMinMax()
+      local minZoom, maxZoom = rawMinZoom, rawMaxZoom
+      if not minZoom then return output end
+      local options = self:GetOptions()
+      local zoom = zo_percentBetween( minZoom, maxZoom, panAndZoom:GetCurrentCurvedZoom() )
+      local fade = zo_clamp( zo_percentBetween( options.blobFadeStart, options.blobFadeEnd, zoom ), 0, 1 )
+      local alpha = ( 0.2 + 0.8 * fade ) * manager.blobNameLabelFadeProgress
+      for _, label in manager.blobNameLabelControlPool:ActiveObjectIterator() do
+         label:SetAlpha( alpha )
+      end
+   end
+   return output
+end
+
+
+overrides[ "GetMapBlobNameInfo" ] = function( self, output, blobIndex )
+   output = LibMapThemer_Overrides.overrides[ "GetMapBlobNameInfo" ]( self, output, blobIndex )
+   local map = self:GetCurrentMap()
+   local blob = map and map:IsMapTamriel() and maps[ 27 ].blobs[ blobIndex ]
+   if not blob then return output end
+
+   local options = self:GetOptions()
+   if options.extensionsEnabled then
+      output[ 2 ] = blob.extXN or output[ 2 ]
+      output[ 3 ] = blob.extYN or output[ 3 ]
+   end
+
+   local zone = options.storyIndexes and output[ 1 ] ~= "" and blob.zoneId and map:GetZoneById( blob.zoneId )
+   local tag = zone and zone:GetFactionAndStoryIndex()
+   if tag then
+      output[ 1 ] = zo_strformat( SI_ZONE_NAME, output[ 1 ] ) .. "\n" .. tag
+   end
+   return output
+end
 
 overrides[ "GetFastTravelNodeInfo" ] = function ( self, output, nodeIndex )
    output[ 2 ] = self:GetRename( output[2] ) or output[2]
@@ -157,13 +192,6 @@ overrides[ "GetFastTravelNodeMapPriority" ] = function( self, output, nodeIndex 
          end
       end
    end
-   return output
-end
-
--- disable for now, can add settings functionality later 
--- https://github.com/esoui/esoui/blob/990654b6b54471de5bcdc576b163895518882510/esoui/ingame/map/worldmap.lua#L4576
-overrides[ "GetMapBlobNameInfo" ] = function(self, output, blobIndex)
-   output[1] = ""
    return output
 end
 
@@ -272,9 +300,7 @@ maps[ 439 ] = {
    zones = { },
    customMaxZoom = 6,
    tilePath = prefix.."/tiles/aurbis/Aurbis_",
-   ["IsZoneNamesEnabled"] = function ( self )
-      return self:GetOptions().aurbisZoneNames
-   end
+   disableZoneNames = true,
 }
 
 -- Tamriel --
@@ -288,9 +314,29 @@ maps[ 27 ] = {
          tilePath = prefix.."/tiles/tamriel/Eltheric_",
       }
    },
-   ["IsZoneNamesEnabled"] = function ( self )
-      return self:GetOptions().tamrielZoneNames
-   end
+   disableZoneNames = true,
+   ["IsBlobNamesEnabled"] = function ( self, category )
+      local options = self:GetOptions()
+      if category == "ocean" then return options.oceanBlobNames end
+      if category == "zone" then return options.zoneBlobNames end
+      return options.blobNames
+   end,
+   blobs = {
+      { name = GetString(ACCURATEWORLDMAP_BLOB_ABECEAN_SEA),    xN = 0.15, yN = 0.53, widthN = 0.10, scale = 3.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_SEA_OF_GHOSTS),  xN = 0.51, yN = 0.14, widthN = 0.12, scale = 5.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_ELTHERIC_OCEAN), xN = 0.06, yN = 0.488, extXN = 0.0, extYN = 0.46, widthN = 0.08, scale = 5.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_ILIAC_BAY),      xN = 0.204, yN = 0.347, widthN = 0.06, scale = 2.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_INNER_SEA),      xN = 0.766, yN = 0.397, widthN = 0.06, scale = 2.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_PADOMAIC_OCEAN), xN = 0.94, yN = 0.55, widthN = 0.10, scale = 5.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_NIBENAY_BAY),    xN = 0.618, yN = 0.547, widthN = 0.03, scale = 2.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_TOPAL_BAY),      xN = 0.616, yN = 0.698, widthN = 0.03, scale = 2.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_SOUTHERN_SEA),   xN = 0.357, yN = 0.756, widthN = 0.15, scale = 5.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_AZURIAN_SEA),    xN = -0.10, yN = 0.50, extXN = -0.16, extYN = 0.32, widthN = 0.08, scale = 3.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_GREAT_BAY),      xN = 0.295, yN = 0.232, widthN = 0.06, scale = 2.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_GREAT_DIVIDE),   xN = 0.509, yN = 0.732, widthN = 0.02, scale = 1.5, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_SEA_OF_PEARLS),  xN = 0.07, yN = 0.61, extXN = -0.04, extYN = 0.577, widthN = 0.08, scale = 3.0, category = "ocean" },
+      { name = GetString(ACCURATEWORLDMAP_BLOB_BLUE_DIVIDE),    xN = 0.317, yN = 0.588, widthN = 0.03, scale = 2.0, category = "ocean" },
+   },
 }
 
 -- Imperial City --

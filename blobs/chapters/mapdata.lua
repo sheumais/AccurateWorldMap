@@ -365,7 +365,6 @@ tamriel.zones[2274] = {
 
 -- West Weald --
 tamriel.zones[2427] = {
-   name = "West Weald",
    textureFile = prefix..subfolder.."blob-westweald.dds",
    bounds = { xN = 0.3242, yN = 0.363730, widthN = 0.2118, heightN = 0.2118, },
    offsets = { xN = 0.02, yN = 0.00, widthN = -0.05, heightN = 0.001 },

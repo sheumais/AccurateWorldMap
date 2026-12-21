@@ -7,6 +7,23 @@ end
 -- General
 AddString("ACCURATEWORLDMAP_DISPLAY_NAME", "Accurate World Map")
 
+-- Body of water names
+AddString("ACCURATEWORLDMAP_BLOB_ABECEAN_SEA", "Abecean Sea")
+AddString("ACCURATEWORLDMAP_BLOB_SEA_OF_GHOSTS", "Sea of Ghosts")
+AddString("ACCURATEWORLDMAP_BLOB_ELTHERIC_OCEAN", "The Eltheric Ocean")
+AddString("ACCURATEWORLDMAP_BLOB_AZURIAN_SEA", "Azurian Sea")
+AddString("ACCURATEWORLDMAP_BLOB_GREAT_BAY", "Great Bay")
+AddString("ACCURATEWORLDMAP_BLOB_ILIAC_BAY", "Iliac Bay")
+AddString("ACCURATEWORLDMAP_BLOB_INNER_SEA", "Inner Sea")
+AddString("ACCURATEWORLDMAP_BLOB_PADOMAIC_OCEAN", "The Padomaic Ocean")
+AddString("ACCURATEWORLDMAP_BLOB_NIBENAY_BAY", "Nibenay Bay")
+AddString("ACCURATEWORLDMAP_BLOB_TOPAL_BAY", "Topal Bay")
+AddString("ACCURATEWORLDMAP_BLOB_GREAT_DIVIDE", "Great Divide")
+AddString("ACCURATEWORLDMAP_BLOB_SEA_OF_PEARLS", "Sea of Pearls")
+AddString("ACCURATEWORLDMAP_BLOB_BLUE_DIVIDE", "Blue Divide")
+AddString("ACCURATEWORLDMAP_BLOB_SOUTHERN_SEA", "The Southern Sea")
+
+
 -- Zone renames
 AddString("ACCURATEWORLDMAP_RENAME_1737", "Icereach")
 AddString("ACCURATEWORLDMAP_RENAME_1349", "Summerset Isles")
@@ -99,10 +116,14 @@ AddString("ACCURATEWORLDMAP_DESC_2212", "Galen, currently controlled by House Mo
 
 -- Settings menu
 AddString("ACCURATEWORLDMAP_SETTINGS_HEADER_OPTIONS", "Options")
-AddString("ACCURATEWORLDMAP_SETTINGS_AURBIS_NAMES", "Show Aurbis Names")
-AddString("ACCURATEWORLDMAP_SETTINGS_AURBIS_NAMES_TOOLTIP", "Show Aurbis zones names on the map")
-AddString("ACCURATEWORLDMAP_SETTINGS_TAMRIEL_NAMES", "Show Tamriel Names")
-AddString("ACCURATEWORLDMAP_SETTINGS_TAMRIEL_NAMES_TOOLTIP", "Show Tamriel zones names on the map")
+AddString("ACCURATEWORLDMAP_SETTINGS_BLOB_FADE_START", "Name Fade Start (%)")
+AddString("ACCURATEWORLDMAP_SETTINGS_BLOB_FADE_START_TOOLTIP", "How far you zoom in on Tamriel before handwritten names appear")
+AddString("ACCURATEWORLDMAP_SETTINGS_BLOB_FADE_END", "Name Fade End (%)")
+AddString("ACCURATEWORLDMAP_SETTINGS_BLOB_FADE_END_TOOLTIP", "How far you zoom in on Tamriel before handwritten names are fully visible")
+AddString("ACCURATEWORLDMAP_SETTINGS_OCEAN_BLOB_NAMES", "Show Handwritten Ocean Names")
+AddString("ACCURATEWORLDMAP_SETTINGS_OCEAN_BLOB_NAMES_TOOLTIP", "Show the handwritten names of oceans and seas on the Tamriel map")
+AddString("ACCURATEWORLDMAP_SETTINGS_ZONE_BLOB_NAMES", "Show Handwritten Zone Names")
+AddString("ACCURATEWORLDMAP_SETTINGS_ZONE_BLOB_NAMES_TOOLTIP", "Show the handwritten zone and region names on the Tamriel map")
 AddString("ACCURATEWORLDMAP_SETTINGS_STORY_INDEXES", "Show Story Indexes")
 AddString("ACCURATEWORLDMAP_SETTINGS_STORY_INDEXES_TOOLTIP", "Show optional story index tag")
 AddString("ACCURATEWORLDMAP_SETTINGS_RENAMES", "Show Renames")
@@ -113,7 +134,7 @@ AddString("ACCURATEWORLDMAP_SETTINGS_POI_GLOW", "Disable POI Glow")
 AddString("ACCURATEWORLDMAP_SETTINGS_POI_GLOW_TOOLTIP", "Disables glow around points of interest")
 AddString("ACCURATEWORLDMAP_SETTINGS_EXTENSIONS", "Show Eltheric Ocean")
 AddString("ACCURATEWORLDMAP_SETTINGS_EXTENSIONS_TOOLTIP", "Extends the Tamriel map to the west")
-AddString("ACCURATEWORLDMAP_SETTINGS_COMPATIBILITY_WARNING_TOOLTIP", "May cause issues")
+AddString("ACCURATEWORLDMAP_SETTINGS_COMPATIBILITY_WARNING_TOOLTIP", "May cause issues with other addons")
 AddString("ACCURATEWORLDMAP_SETTINGS_HEADER_POI_VISIBILITY", "Poi Visibility Settings")
 AddString("ACCURATEWORLDMAP_SETTINGS_MAJOR_SETTLEMENTS", "Show Major Settlements")
 AddString("ACCURATEWORLDMAP_SETTINGS_MAJOR_SETTLEMENTS_TOOLTIP", "Shows all major settlements on the map")
